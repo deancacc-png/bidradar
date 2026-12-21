@@ -1,5 +1,9 @@
 name: Explore sources
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        default: discover_socrata.py
 permissions:
   contents: read
 jobs:
@@ -8,4 +12,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: python tools/discover_socrata.py
+      - run: python tools/${{ inputs.script }}
