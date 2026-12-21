@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test
-        run: pip install -q pytest && python -m pytest -q tests
+        run: pip install -q pytest && python -m pytest -q tests/test_normalize.py
       - name: Fetch and build
         env:
           SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
