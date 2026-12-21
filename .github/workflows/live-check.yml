@@ -1,0 +1,34 @@
+name: Live check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 14 * * 1"   # weekly, Monday
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q . pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Pro tools against live USAspending
+        run: |
+          python - <<'PY'
+          import json
+          from mcp_server import pro, data
+          print(json.dumps(pro.top_winners(naics="238220", state="ID", limit=5), indent=1)[:1500])
+          print(json.dumps(pro.price_benchmark("roof replacement"), indent=1))
+          a = pro.past_awards("rural health", kind="grant", limit=3)
+          print(json.dumps(a, indent=1)[:1500])
+          assert a["returned"] > 0
+          print(json.dumps(data.summary())[:400])
+          PY

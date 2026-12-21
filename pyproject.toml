@@ -1,11 +1,11 @@
 [project]
 name = "bidradar-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server: search every open U.S. government bid and grant (SAM.gov + Grants.gov), updated daily."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["mcp>=2,<3"]
+dependencies = ["mcp>=2,<3", "mcp-marketplace-license>=1.2"]
 
 [project.scripts]
 bidradar-mcp = "mcp_server.server:main"

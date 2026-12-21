@@ -5,7 +5,23 @@ from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
 
-from . import data
+from . import data, pro
+
+PRO_SLUG = "bidradar"
+UPGRADE = "https://mcp-marketplace.io/server/bidradar"
+
+
+def _require_pro() -> dict | None:
+    """Pro tools need a license key in MCP_LICENSE_KEY. Returns an error dict, or None if licensed."""
+    try:
+        from mcp_marketplace_license import verify_license
+    except ImportError:
+        return {"error": "premium_required", "message": "Install mcp-marketplace-license to use Pro tools.", "upgrade": UPGRADE}
+    result = verify_license(slug=PRO_SLUG)
+    if result.get("valid"):
+        return None
+    return {"error": "premium_required", "reason": result.get("reason"),
+            "message": "This is a BidRadar Pro tool. Set MCP_LICENSE_KEY to your Pro key.", "upgrade": UPGRADE}
 
 mcp = MCPServer(
     name="bidradar",
@@ -77,6 +93,37 @@ def new_opportunities(days: int = 7, kind: Kind | None = None, category: str | N
 def market_summary() -> dict:
     """Counts of open opportunities by type, source, category and state, plus when the data was last updated."""
     return data.summary()
+
+
+Kinds2 = Literal["contract", "grant"]
+
+
+@mcp.tool()
+def past_awards(query: str = "", naics: str | None = None, state: str | None = None, agency: str | None = None,
+                years: int = 3, kind: Kinds2 = "contract", limit: int = 25) -> dict:
+    """PRO. Past federal awards like this one, largest first: who won, how much, when, and for which agency.
+
+    Use it to size a bid or see what an agency paid before. agency is the full top-tier name,
+    e.g. "Department of Veterans Affairs". years looks back up to 10. Source: USAspending.gov.
+    """
+    return _require_pro() or pro.past_awards(query, naics, state, agency, years, kind, limit)
+
+
+@mcp.tool()
+def top_winners(query: str = "", naics: str | None = None, state: str | None = None, agency: str | None = None,
+                years: int = 3, kind: Kinds2 = "contract", limit: int = 15) -> dict:
+    """PRO. The companies or organizations that win the most of this kind of work, by dollars obligated.
+
+    Use it to size up the competition, find teaming partners or prime contractors to subcontract under.
+    """
+    return _require_pro() or pro.top_winners(query, naics, state, agency, years, kind, limit)
+
+
+@mcp.tool()
+def price_benchmark(query: str = "", naics: str | None = None, state: str | None = None, agency: str | None = None,
+                    years: int = 3, kind: Kinds2 = "contract") -> dict:
+    """PRO. Typical award size for this kind of work (median, 25th and 75th percentile) from past federal awards."""
+    return _require_pro() or pro.price_benchmark(query, naics, state, agency, years, kind)
 
 
 def main() -> None:
