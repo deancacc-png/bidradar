@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-21T17:58:21Z",
- "open": 6032,
- "new_this_week": 6032,
- "closing_7_days": 688,
+ "updated": "2026-12-21T18:01:01Z",
+ "open": 6052,
+ "new_this_week": 6052,
+ "closing_7_days": 691,
  "by_source": {
-  "sam.gov": 641,
+  "sam.gov": 661,
   "data.cityofnewyork.us": 218,
   "grants.gov": 1349,
   "data.lacity.org": 191,
@@ -15,12 +15,12 @@
   "data.brla.gov": 5
  },
  "by_kind": {
-  "contract": 4638,
+  "contract": 4658,
   "grant": 799,
   "forecast": 595
  },
  "by_level": {
-  "federal": 1990,
+  "federal": 2010,
   "city": 414,
   "school": 3537,
   "county": 16,
@@ -29,7 +29,7 @@
  "by_category": [
   [
    "IT & Telecom",
-   3673
+   3675
   ],
   [
    "Healthcare & Social Services",
@@ -37,7 +37,7 @@
   ],
   [
    "Other",
-   509
+   510
   ],
   [
    "Research & Science",
@@ -45,11 +45,11 @@
   ],
   [
    "Construction",
-   251
+   256
   ],
   [
    "Manufacturing & Products",
-   205
+   212
   ],
   [
    "Transportation & Logistics",
@@ -57,7 +57,7 @@
   ],
   [
    "Facilities & Support Services",
-   62
+   63
   ],
   [
    "Education & Training",
@@ -65,7 +65,7 @@
   ],
   [
    "Professional Services",
-   43
+   45
   ],
   [
    "Community & Economic Development",
@@ -89,7 +89,7 @@
   ],
   [
    "Repair & Maintenance",
-   19
+   20
   ],
   [
    "Real Estate & Leasing",
@@ -97,7 +97,7 @@
   ],
   [
    "Food & Lodging",
-   4
+   5
   ],
   [
    "Agriculture & Natural Resources",
@@ -119,15 +119,15 @@
  "by_state": [
   [
    "CA",
-   568
+   570
   ],
   [
    "NY",
-   401
+   402
   ],
   [
    "IL",
-   254
+   255
   ],
   [
    "TX",
@@ -139,7 +139,7 @@
   ],
   [
    "PA",
-   188
+   189
   ],
   [
    "WI",
@@ -179,7 +179,7 @@
   ],
   [
    "MA",
-   98
+   99
   ],
   [
    "KS",
@@ -187,7 +187,7 @@
   ],
   [
    "VA",
-   93
+   94
   ],
   [
    "MN",
@@ -207,7 +207,7 @@
   ],
   [
    "MD",
-   65
+   66
   ],
   [
    "CT",
@@ -219,7 +219,7 @@
   ],
   [
    "CO",
-   51
+   52
   ],
   [
    "OR",
@@ -275,7 +275,7 @@
   ],
   [
    "ME",
-   25
+   26
   ],
   [
    "MS",
@@ -409,7 +409,7 @@
  "last_run": {
   "fetched": {
    "grants.gov": 1349,
-   "sam.gov": 285,
+   "sam.gov": 303,
    "state-local": 4472
   },
   "errors": {}
