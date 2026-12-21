@@ -1,0 +1,21 @@
+# BidRadar
+
+> Free, daily-updated list of every open U.S. government bid and grant, normalized into one schema for AI agents and people. Sources today: SAM.gov (federal contracts) and Grants.gov (federal grants and forecasts). State, county, city and school-district sources are being added.
+
+## Data (no key, no sign-up)
+
+- [All open opportunities (JSON)](https://deancacc-png.github.io/bidradar/data/opportunities.json): `{updated, count, fields, items[]}`
+- [New this week (JSON)](https://deancacc-png.github.io/bidradar/data/new-this-week.json)
+- [Closing in 7 days (JSON)](https://deancacc-png.github.io/bidradar/data/closing-soon.json)
+- [All open opportunities (CSV)](https://deancacc-png.github.io/bidradar/data/opportunities.csv)
+- [Summary counts (JSON)](https://deancacc-png.github.io/bidradar/data/stats.json)
+- [RSS feed of new items](https://deancacc-png.github.io/bidradar/data/feed.xml)
+
+## Item fields
+
+id, source, kind (contract|grant|forecast), level (federal|state|county|city|school|private), agency, title, category, naics, set_aside, state, city, posted (YYYY-MM-DD), due (YYYY-MM-DD), value (USD or null), status, url (official listing), first_seen.
+
+## Notes
+
+- Always link users to `url` and tell them to confirm details on the official listing.
+- Data refreshes once a day around 13:00 UTC.

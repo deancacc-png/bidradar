@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidRadar: every open government bid and grant, searchable</title>
+<meta name="description" content="Free search of open U.S. federal contracts and grants from SAM.gov and Grants.gov, updated daily. JSON, CSV and RSS for people and AI agents.">
+<link rel="alternate" type="application/rss+xml" title="BidRadar new opportunities" href="data/feed.xml">
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#e2e2dc;--acc:#0b6e4f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ececea;--mut:#9a9a94;--line:#2c2c2a;--acc:#4fc497;--card:#1c1c1a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:28px 20px 12px;max-width:1100px;margin:auto}h1{margin:0;font-size:26px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:6px 0 0}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0}
+.stat b{display:block;font-size:22px}.stat{color:var(--mut);font-size:13px}
+.controls{max-width:1100px;margin:auto;padding:12px 20px;display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;position:sticky;top:0;background:var(--bg);z-index:2}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+main{max-width:1100px;margin:auto;padding:0 20px 40px}.count{color:var(--mut);font-size:13px;margin:6px 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
+.item a{color:var(--fg);font-weight:600;text-decoration:none}.item a:hover{color:var(--acc)}
+.meta{color:var(--mut);font-size:13px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+.due-soon{color:#c0392b;font-weight:600}button{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font:inherit}
+footer{max-width:1100px;margin:auto;padding:20px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bid<span>Radar</span></h1>
+  <p class="sub">Every open government bid and grant in one free search. Updated daily from SAM.gov and Grants.gov. State, county and city sources are being added.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="controls">
+  <input id="q" type="search" placeholder="Search titles and agencies, e.g. roofing, cybersecurity, rural health">
+  <select id="kind"><option value="">All types</option><option value="contract">Contracts</option><option value="grant">Grants</option><option value="forecast">Forecasts</option></select>
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="state"><option value="">All states</option></select>
+  <select id="sort"><option value="posted">Newest first</option><option value="due">Closing soonest</option></select>
+</div>
+<main>
+  <div class="count" id="count">Loading…</div>
+  <div id="list"></div>
+  <button id="more" hidden>Show more</button>
+</main>
+<footer>
+  Free data: <a href="data/opportunities.json">JSON</a> · <a href="data/opportunities.csv">CSV</a> · <a href="data/new-this-week.json">new this week</a> · <a href="data/closing-soon.json">closing in 7 days</a> · <a href="data/feed.xml">RSS</a> · <a href="llms.txt">for AI agents</a> · <a href="https://github.com/deancacc-png/bidradar">source</a>.
+  Always confirm details on the official listing before you bid.
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+let all = [], shown = 0, view = [];
+const PAGE = 50, today = new Date().toISOString().slice(0,10);
+const soon = new Date(Date.now() + 7*864e5).toISOString().slice(0,10);
+function opt(sel, values){ for (const v of values){ const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);} }
+function stat(label, n){ const d=document.createElement('div'); d.className='stat'; const b=document.createElement('b'); b.textContent=Number(n).toLocaleString(); d.append(b, label); $('stats').appendChild(d); }
+function render(reset){
+  if (reset){ $('list').textContent=''; shown=0; }
+  const frag=document.createDocumentFragment();
+  for (const o of view.slice(shown, shown+PAGE)){
+    const div=document.createElement('div'); div.className='item';
+    const a=document.createElement('a'); a.href=o.url; a.target='_blank'; a.rel='noopener'; a.textContent=o.title; div.appendChild(a);
+    const m=document.createElement('div'); m.className='meta';
+    const add=(t,c)=>{ if(!t) return; const s=document.createElement('span'); if(c) s.className=c; s.textContent=t; m.appendChild(s); };
+    add(o.kind,'tag'); add(o.agency); add(o.category);
+    add([o.city,o.state].filter(Boolean).join(', '));
+    add(o.set_aside);
+    if (o.due) add('Due '+o.due, o.due<=soon?'due-soon':'');
+    if (o.value) add('$'+Math.round(o.value).toLocaleString());
+    div.appendChild(m); frag.appendChild(div);
+  }
+  $('list').appendChild(frag); shown += PAGE;
+  $('more').hidden = shown >= view.length;
+  $('count').textContent = view.length.toLocaleString()+' open opportunities match';
+}
+function apply(){
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const k=$('kind').value, c=$('cat').value, s=$('state').value;
+  view = all.filter(o => (!k||o.kind===k) && (!c||o.category===c) && (!s||o.state===s) &&
+    q.every(w => (o.title+' '+o.agency+' '+(o.naics||'')).toLowerCase().includes(w)));
+  if ($('sort').value==='due') view.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  render(true);
+}
+fetch('data/opportunities.json').then(r=>r.json()).then(d=>{
+  all=d.items;
+  stat('open', d.count);
+  stat('new this week', all.filter(o=>(o.first_seen||'')>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)).length);
+  stat('closing in 7 days', all.filter(o=>o.due&&o.due<=soon).length);
+  opt($('cat'), [...new Set(all.map(o=>o.category))].sort());
+  opt($('state'), [...new Set(all.map(o=>o.state).filter(Boolean))].sort());
+  const p=new URLSearchParams(location.search); if(p.get('q')) $('q').value=p.get('q');
+  apply();
+}).catch(()=>{$('count').textContent='Data is updating. Check back in a few minutes.';});
+let t; $('q').addEventListener('input',()=>{clearTimeout(t); t=setTimeout(apply,150);});
+for (const id of ['kind','cat','state','sort']) $(id).addEventListener('change',apply);
+$('more').addEventListener('click',()=>render(false));
+</script>
+</body>
+</html>

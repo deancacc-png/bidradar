@@ -1,0 +1,38 @@
+# BidRadar
+
+Every open government bid and grant, in one free search and one clean data feed, built for people and AI agents.
+
+**Search:** https://deancacc-png.github.io/bidradar/
+
+Sources today:
+
+- **SAM.gov**: federal contract opportunities (solicitations, pre-solicitations, sources sought, combined synopses).
+- **Grants.gov**: open and forecasted federal grants.
+
+Next: state procurement portals, county and city bid boards, school districts, and private bid boards.
+
+## Free data
+
+| File | What it is |
+| --- | --- |
+| [`opportunities.json`](https://deancacc-png.github.io/bidradar/data/opportunities.json) | Everything open right now |
+| [`new-this-week.json`](https://deancacc-png.github.io/bidradar/data/new-this-week.json) | First seen in the last 7 days |
+| [`closing-soon.json`](https://deancacc-png.github.io/bidradar/data/closing-soon.json) | Due in the next 7 days |
+| [`opportunities.csv`](https://deancacc-png.github.io/bidradar/data/opportunities.csv) | Spreadsheet version |
+| [`feed.xml`](https://deancacc-png.github.io/bidradar/data/feed.xml) | RSS of new items |
+| [`llms.txt`](https://deancacc-png.github.io/bidradar/llms.txt) | Guide for AI agents |
+
+Every item has the same fields: `id, source, kind, level, agency, title, category, naics, set_aside, state, city, posted, due, value, status, url, first_seen`.
+
+## How it works
+
+A GitHub Actions job runs daily, pulls each source, normalizes it into one schema, drops anything closed, and commits the files in `docs/data/`. GitHub Pages serves the site and the files. No servers, no database.
+
+Run it yourself:
+
+```bash
+export SAM_API_KEY=...   # free at sam.gov, optional
+python -m bidradar.build
+```
+
+Always confirm details on the official listing before you bid.

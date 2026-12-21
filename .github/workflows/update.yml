@@ -1,0 +1,37 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # daily, about 5 AM Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: pip install -q pytest && python -m pytest -q tests
+      - name: Fetch and build
+        env:
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+        run: python -m bidradar.build
+      - name: Commit data
+        run: |
+          git config user.name "bidradar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update data $(date -u +%Y-%m-%d)"
+          git push
