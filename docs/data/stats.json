@@ -1,70 +1,70 @@
 {
- "updated": "2026-12-21T17:27:47Z",
- "open": 847,
- "new_this_week": 847,
+ "updated": "2026-12-21T17:28:31Z",
+ "open": 1348,
+ "new_this_week": 1348,
  "closing_7_days": 7,
  "by_source": {
-  "grants.gov": 847
+  "grants.gov": 1348
  },
  "by_kind": {
-  "grant": 755,
-  "forecast": 92
+  "grant": 798,
+  "forecast": 550
  },
  "by_level": {
-  "federal": 847
+  "federal": 1348
  },
  "by_category": [
   [
    "Healthcare & Social Services",
-   408
-  ],
-  [
-   "Research & Science",
-   164
+   599
   ],
   [
    "Other",
-   153
+   300
+  ],
+  [
+   "Research & Science",
+   229
   ],
   [
    "IT & Telecom",
-   40
+   81
   ],
   [
    "Education & Training",
-   24
+   34
   ],
   [
    "Community & Economic Development",
-   15
+   31
   ],
   [
    "Transportation & Logistics",
-   10
-  ],
-  [
-   "Energy & Environment",
-   9
-  ],
-  [
-   "Construction",
-   9
+   21
   ],
   [
    "Agriculture & Food",
-   6
+   16
+  ],
+  [
+   "Construction",
+   12
+  ],
+  [
+   "Energy & Environment",
+   11
   ],
   [
    "Facilities & Support Services",
-   5
+   7
   ],
   [
    "Public Safety & Defense",
-   3
+   5
   ],
   [
    "Supplies & Equipment",
-   1
+   2
   ]
  ],
  "by_state": [],
