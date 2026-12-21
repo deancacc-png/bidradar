@@ -1,0 +1,11 @@
+name: Explore sources
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python tools/discover_socrata.py
