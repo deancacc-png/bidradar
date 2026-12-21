@@ -8,11 +8,11 @@
     "url": "https://github.com/deancacc-png/bidradar",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/deancacc-png/bidradar:0.1.0",
+      "identifier": "ghcr.io/deancacc-png/bidradar:0.2.0",
       "transport": {
         "type": "stdio"
       }

@@ -54,4 +54,8 @@ Add it to Claude Desktop, Claude Code, Cursor or any MCP client:
 }
 ```
 
+**Pro tools** (license key from MCP Marketplace, set as `MCP_LICENSE_KEY`): `past_awards` (who won similar work and for how much), `top_winners` (the competition, by dollars won) and `price_benchmark` (typical award size). Live from USAspending.gov.
+
 Example asks: "Find small-business construction contracts in Texas due in the next two weeks", "What rural health grants opened this month?", "List HVAC (NAICS 238220) solicitations closing soon".
+
+<!-- mcp-name: io.github.deancacc-png/bidradar -->

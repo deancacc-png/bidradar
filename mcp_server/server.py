@@ -33,7 +33,7 @@ mcp = MCPServer(
         "Always give the user the official url and remind them to confirm details there before bidding."
     ),
     website_url="https://deancacc-png.github.io/bidradar/",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 Kind = Literal["contract", "grant", "forecast"]
