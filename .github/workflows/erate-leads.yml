@@ -1,7 +1,7 @@
 name: E-Rate leads
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,8 +12,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q openpyxl && mkdir -p out && python tools/erate_leads.py 2027 && cat out/summary.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: erate-leads
-          path: out/
-          retention-days: 2
+      - name: Encrypt and store build (only the holder of the private key can open it)
+        run: |
+          tar czf build.tgz out
+          openssl rand -out k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in build.tgz -out build.tgz.enc -pass file:k.bin
+          openssl pkeyutl -encrypt -pubin -inkey tools/build-key.pub.pem -in k.bin -out k.bin.enc
+          rm k.bin build.tgz
+          git config user.name "bidradar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin builds || true
+          git checkout --orphan builds-tmp
+          git rm -rq --cached . 
+          git add -f build.tgz.enc k.bin.enc
+          git commit -qm "E-Rate build $(date -u +%F)"
+          git push -f origin HEAD:builds
