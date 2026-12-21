@@ -49,9 +49,9 @@ def fetch(days_back: int = 2, max_calls: int = 8) -> list[Opportunity]:
 
 def normalize(r: dict) -> Opportunity:
     pop = r.get("placeOfPerformance") or {}
-    office = r.get("officeAddress") or {}
-    state = ((pop.get("state") or {}).get("code")) or office.get("state")
-    city = ((pop.get("city") or {}).get("name")) or office.get("city")
+    # Place of performance only: the office address is often far from the work.
+    state = (pop.get("state") or {}).get("code")
+    city = ((pop.get("city") or {}).get("name") or "").title() or None
     title = r.get("title") or ""
     naics = r.get("naicsCode")
     award = r.get("award") or {}
@@ -69,7 +69,7 @@ def normalize(r: dict) -> Opportunity:
         level="federal",
         agency=agency.title() if agency.isupper() else agency,
         title=title,
-        url=r.get("uiLink") or f"https://sam.gov/opp/{r.get('noticeId')}/view",
+        url=f"https://sam.gov/opp/{r.get('noticeId')}/view",  # public page, no login
         posted=to_iso(r.get("postedDate")),
         due=to_iso(r.get("responseDeadLine")),
         category=categorize(title, naics=naics),

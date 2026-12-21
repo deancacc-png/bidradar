@@ -36,3 +36,22 @@ python -m bidradar.build
 ```
 
 Always confirm details on the official listing before you bid.
+
+## For AI agents (MCP server)
+
+BidRadar ships an MCP server with five tools: `search_opportunities`, `get_opportunity`, `closing_soon`, `new_opportunities` and `market_summary`.
+
+Add it to Claude Desktop, Claude Code, Cursor or any MCP client:
+
+```json
+{
+  "mcpServers": {
+    "bidradar": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/deancacc-png/bidradar", "bidradar-mcp"]
+    }
+  }
+}
+```
+
+Example asks: "Find small-business construction contracts in Texas due in the next two weeks", "What rural health grants opened this month?", "List HVAC (NAICS 238220) solicitations closing soon".

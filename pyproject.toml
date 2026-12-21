@@ -1,0 +1,22 @@
+[project]
+name = "bidradar-mcp"
+version = "0.1.0"
+description = "MCP server: search every open U.S. government bid and grant (SAM.gov + Grants.gov), updated daily."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp>=2,<3"]
+
+[project.scripts]
+bidradar-mcp = "mcp_server.server:main"
+
+[project.urls]
+Homepage = "https://deancacc-png.github.io/bidradar/"
+Source = "https://github.com/deancacc-png/bidradar"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["mcp_server"]
