@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 SITE = os.environ.get("BIDRADAR_SITE", "https://deancacc-png.github.io/bidradar")
 STALE_NO_DUE_DAYS = 90
+# Sources that return their full open set each run, so "no due date" still means open.
+FULL_REFRESH = {"grants.gov"}
 
 
 def load_store() -> dict[str, dict]:
@@ -32,6 +34,8 @@ def still_open(o: dict, today: str) -> bool:
         return False
     if o.get("due"):
         return o["due"] >= today
+    if o.get("source") in FULL_REFRESH:
+        return True
     posted = o.get("posted") or today
     cutoff = (date.fromisoformat(today) - timedelta(days=STALE_NO_DUE_DAYS)).isoformat()
     return posted >= cutoff
