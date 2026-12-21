@@ -1,77 +1,388 @@
 {
- "updated": "2026-12-21T17:28:31Z",
- "open": 1348,
- "new_this_week": 1348,
- "closing_7_days": 7,
+ "updated": "2026-12-21T17:33:49Z",
+ "open": 1976,
+ "new_this_week": 1976,
+ "closing_7_days": 149,
  "by_source": {
+  "sam.gov": 628,
   "grants.gov": 1348
  },
  "by_kind": {
+  "contract": 628,
   "grant": 798,
   "forecast": 550
  },
  "by_level": {
-  "federal": 1348
+  "federal": 1976
  },
  "by_category": [
   [
    "Healthcare & Social Services",
-   599
+   622
   ],
   [
    "Other",
-   300
+   336
   ],
   [
    "Research & Science",
-   229
+   277
+  ],
+  [
+   "Manufacturing & Products",
+   202
   ],
   [
    "IT & Telecom",
-   81
-  ],
-  [
-   "Education & Training",
-   34
-  ],
-  [
-   "Community & Economic Development",
-   31
-  ],
-  [
-   "Transportation & Logistics",
-   21
-  ],
-  [
-   "Agriculture & Food",
-   16
+   114
   ],
   [
    "Construction",
-   12
+   87
   ],
   [
-   "Energy & Environment",
-   11
+   "Transportation & Logistics",
+   62
   ],
   [
    "Facilities & Support Services",
-   7
+   45
   ],
   [
-   "Public Safety & Defense",
-   5
+   "Education & Training",
+   43
+  ],
+  [
+   "Community & Economic Development",
+   39
+  ],
+  [
+   "Professional Services",
+   31
   ],
   [
    "Supplies & Equipment",
+   20
+  ],
+  [
+   "Real Estate & Leasing",
+   18
+  ],
+  [
+   "Energy & Environment",
+   18
+  ],
+  [
+   "Repair & Maintenance",
+   18
+  ],
+  [
+   "Public Safety & Defense",
+   17
+  ],
+  [
+   "Agriculture & Food",
+   17
+  ],
+  [
+   "Food & Lodging",
+   4
+  ],
+  [
+   "Agriculture & Natural Resources",
    2
+  ],
+  [
+   "Arts & Recreation",
+   2
+  ],
+  [
+   "Energy & Mining",
+   1
+  ],
+  [
+   "Finance & Insurance",
+   1
   ]
  ],
- "by_state": [],
+ "by_state": [
+  [
+   "PA",
+   140
+  ],
+  [
+   "VA",
+   54
+  ],
+  [
+   "DC",
+   30
+  ],
+  [
+   "MD",
+   29
+  ],
+  [
+   "CA",
+   29
+  ],
+  [
+   "FL",
+   24
+  ],
+  [
+   "WA",
+   22
+  ],
+  [
+   "NC",
+   19
+  ],
+  [
+   "OK",
+   18
+  ],
+  [
+   "NY",
+   17
+  ],
+  [
+   "OH",
+   17
+  ],
+  [
+   "TX",
+   17
+  ],
+  [
+   "UT",
+   12
+  ],
+  [
+   "CO",
+   11
+  ],
+  [
+   "GA",
+   10
+  ],
+  [
+   "MI",
+   9
+  ],
+  [
+   "AE",
+   9
+  ],
+  [
+   "AZ",
+   9
+  ],
+  [
+   "AL",
+   8
+  ],
+  [
+   "IL",
+   8
+  ],
+  [
+   "MS",
+   8
+  ],
+  [
+   "TN",
+   8
+  ],
+  [
+   "KY",
+   7
+  ],
+  [
+   "IN",
+   7
+  ],
+  [
+   "MA",
+   7
+  ],
+  [
+   "ME",
+   5
+  ],
+  [
+   "AK",
+   5
+  ],
+  [
+   "HI",
+   5
+  ],
+  [
+   "SC",
+   5
+  ],
+  [
+   "NJ",
+   5
+  ],
+  [
+   "CT",
+   4
+  ],
+  [
+   "OR",
+   4
+  ],
+  [
+   "NE",
+   4
+  ],
+  [
+   "MO",
+   4
+  ],
+  [
+   "AR",
+   4
+  ],
+  [
+   "WI",
+   3
+  ],
+  [
+   "WV",
+   3
+  ],
+  [
+   "MT",
+   3
+  ],
+  [
+   "ID",
+   3
+  ],
+  [
+   "DE-RP",
+   3
+  ],
+  [
+   "NM",
+   3
+  ],
+  [
+   "GU",
+   3
+  ],
+  [
+   "NV",
+   3
+  ],
+  [
+   "LA",
+   2
+  ],
+  [
+   "KS",
+   2
+  ],
+  [
+   "JP-14",
+   2
+  ],
+  [
+   "JO-AZ",
+   2
+  ],
+  [
+   "IT-PN",
+   2
+  ],
+  [
+   "VT",
+   1
+  ],
+  [
+   "SD",
+   1
+  ],
+  [
+   "GR-I",
+   1
+  ],
+  [
+   "DE-BY",
+   1
+  ],
+  [
+   "GB-SFK",
+   1
+  ],
+  [
+   "RI",
+   1
+  ],
+  [
+   "NG-FC",
+   1
+  ],
+  [
+   "PR",
+   1
+  ],
+  [
+   "JP-47",
+   1
+  ],
+  [
+   "TH-50",
+   1
+  ],
+  [
+   "MY-14",
+   1
+  ],
+  [
+   "AP",
+   1
+  ],
+  [
+   "TH-20",
+   1
+  ],
+  [
+   "PE-LMA",
+   1
+  ],
+  [
+   "PH-03",
+   1
+  ],
+  [
+   "MP",
+   1
+  ],
+  [
+   "MA-18",
+   1
+  ],
+  [
+   "HN-FM",
+   1
+  ],
+  [
+   "ND",
+   1
+  ],
+  [
+   "JP-13",
+   1
+  ]
+ ],
  "last_run": {
   "fetched": {
    "grants.gov": 1348,
-   "sam.gov": 0
+   "sam.gov": 656
   },
   "errors": {}
  }
