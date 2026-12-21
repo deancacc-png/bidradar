@@ -1,6 +1,6 @@
 # BidRadar
 
-> Free, daily-updated list of every open U.S. government bid and grant, normalized into one schema for AI agents and people. Sources today: SAM.gov (federal contracts) and Grants.gov (federal grants and forecasts). State, county, city and school-district sources are being added.
+> Free, daily-updated list of every open U.S. government bid and grant, normalized into one schema for AI agents and people. Sources today: SAM.gov (federal contracts), Grants.gov (federal grants and forecasts), USAC E-Rate Form 470 (school and library tech bids, all states), and state, county and city bid boards (Delaware, Illinois CDB, Los Angeles, New York City, Montgomery County MD, Baton Rouge). More added weekly.
 
 ## Data (no key, no sign-up)
 
@@ -14,6 +14,10 @@
 ## Item fields
 
 id, source, kind (contract|grant|forecast), level (federal|state|county|city|school|private), agency, title, category, naics, set_aside, state, city, posted (YYYY-MM-DD), due (YYYY-MM-DD), value (USD or null), status, url (official listing), first_seen.
+
+## MCP server
+
+Install: `uvx --from git+https://github.com/deancacc-png/bidradar bidradar-mcp` or Docker `ghcr.io/deancacc-png/bidradar`. Registry name: io.github.deancacc-png/bidradar.
 
 ## Notes
 

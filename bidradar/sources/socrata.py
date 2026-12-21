@@ -85,7 +85,11 @@ def baton_rouge(r):
 def erate_470(r):
     name = r.get("billed_entity_name") or ""
     kind = r.get("applicant_type") or "School"
-    title = f"E-Rate bid: {name} seeks {r.get('form_nickname') or 'internet and network services'}"
+    nick = (r.get("form_nickname") or "").upper()
+    service = ("internet access" if "C1" in nick and "C2" not in nick
+               else "network equipment and Wi-Fi" if "C2" in nick and "C1" not in nick
+               else "internet, network equipment and Wi-Fi")
+    title = f"{name} ({r.get('billed_entity_city', '').title()}, {r.get('billed_entity_state', '')}): E-Rate bid for {service}".replace(" (, )", "")
     return dict(source_id=r.get("application_number") or name, kind="contract", level="school",
                 agency=f"{name} ({kind})", title=title,
                 url=f"https://datahub.usac.org/resource/jp7a-89nd.json?application_number={r.get('application_number')}",

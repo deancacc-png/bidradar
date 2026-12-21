@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BidRadar: every open government bid and grant, searchable</title>
-<meta name="description" content="Free search of open U.S. federal contracts and grants from SAM.gov and Grants.gov, updated daily. JSON, CSV and RSS for people and AI agents.">
+<meta name="description" content="Free search of open U.S. government bids and grants: federal (SAM.gov, Grants.gov), state, county, city and school district (E-Rate), updated daily. JSON, CSV and RSS for people and AI agents.">
 <link rel="alternate" type="application/rss+xml" title="BidRadar new opportunities" href="data/feed.xml">
 <style>
 :root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#e2e2dc;--acc:#0b6e4f;--card:#fff}
@@ -13,7 +13,7 @@
 header{padding:28px 20px 12px;max-width:1100px;margin:auto}h1{margin:0;font-size:26px}h1 span{color:var(--acc)}
 .sub{color:var(--mut);margin:6px 0 0}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0}
 .stat b{display:block;font-size:22px}.stat{color:var(--mut);font-size:13px}
-.controls{max-width:1100px;margin:auto;padding:12px 20px;display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;position:sticky;top:0;background:var(--bg);z-index:2}
+.controls{max-width:1100px;margin:auto;padding:12px 20px;display:grid;grid-template-columns:2fr repeat(5,1fr);gap:8px;position:sticky;top:0;background:var(--bg);z-index:2}
 @media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
 input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
 main{max-width:1100px;margin:auto;padding:0 20px 40px}.count{color:var(--mut);font-size:13px;margin:6px 0 10px}
@@ -28,7 +28,7 @@ footer{max-width:1100px;margin:auto;padding:20px;color:var(--mut);font-size:13px
 <body>
 <header>
   <h1>Bid<span>Radar</span></h1>
-  <p class="sub">Every open government bid and grant in one free search. Updated daily from SAM.gov and Grants.gov. State, county and city sources are being added.</p>
+  <p class="sub">Every open government bid and grant in one free search: federal contracts and grants, state and city bids, and school district tech bids nationwide. Updated every morning, with more sources added every week.</p>
   <div class="stats" id="stats"></div>
 </header>
 <div class="controls">
@@ -36,6 +36,7 @@ footer{max-width:1100px;margin:auto;padding:20px;color:var(--mut);font-size:13px
   <select id="kind"><option value="">All types</option><option value="contract">Contracts</option><option value="grant">Grants</option><option value="forecast">Forecasts</option></select>
   <select id="cat"><option value="">All categories</option></select>
   <select id="state"><option value="">All states</option></select>
+  <select id="level"><option value="">All levels</option><option value="federal">Federal</option><option value="state">State</option><option value="county">County</option><option value="city">City</option><option value="school">School</option></select>
   <select id="sort"><option value="posted">Newest first</option><option value="due">Closing soonest</option></select>
 </div>
 <main>
@@ -75,8 +76,8 @@ function render(reset){
 }
 function apply(){
   const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const k=$('kind').value, c=$('cat').value, s=$('state').value;
-  view = all.filter(o => (!k||o.kind===k) && (!c||o.category===c) && (!s||o.state===s) &&
+  const k=$('kind').value, c=$('cat').value, s=$('state').value, l=$('level').value;
+  view = all.filter(o => (!k||o.kind===k) && (!c||o.category===c) && (!s||o.state===s) && (!l||o.level===l) &&
     q.every(w => (o.title+' '+o.agency+' '+(o.naics||'')).toLowerCase().includes(w)));
   if ($('sort').value==='due') view.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
   render(true);
@@ -92,7 +93,7 @@ fetch('data/opportunities.json').then(r=>r.json()).then(d=>{
   apply();
 }).catch(()=>{$('count').textContent='Data is updating. Check back in a few minutes.';});
 let t; $('q').addEventListener('input',()=>{clearTimeout(t); t=setTimeout(apply,150);});
-for (const id of ['kind','cat','state','sort']) $(id).addEventListener('change',apply);
+for (const id of ['kind','cat','state','level','sort']) $(id).addEventListener('change',apply);
 $('more').addEventListener('click',()=>render(false));
 </script>
 </body>

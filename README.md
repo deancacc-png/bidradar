@@ -8,8 +8,10 @@ Sources today:
 
 - **SAM.gov**: federal contract opportunities (solicitations, pre-solicitations, sources sought, combined synopses).
 - **Grants.gov**: open and forecasted federal grants.
+- **E-Rate (USAC Form 470)**: school districts and libraries in every state asking for bids on internet, network gear and Wi-Fi.
+- **State, county and city**: Delaware, Illinois Capital Development Board, Los Angeles, New York City, Montgomery County MD, Baton Rouge.
 
-Next: state procurement portals, county and city bid boards, school districts, and private bid boards.
+Next: more state procurement portals, county and city bid boards, and private bid boards.
 
 ## Free data
 
