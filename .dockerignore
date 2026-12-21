@@ -1,0 +1,6 @@
+docs
+tests
+.github
+bidradar
+*.pyc
+__pycache__

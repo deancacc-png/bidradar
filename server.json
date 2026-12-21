@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.deancacc-png/bidradar",
+  "title": "BidRadar: government bids and grants",
+  "description": "Search every open U.S. federal contract (SAM.gov) and grant (Grants.gov), updated daily.",
+  "websiteUrl": "https://deancacc-png.github.io/bidradar/",
+  "repository": {
+    "url": "https://github.com/deancacc-png/bidradar",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/deancacc-png/bidradar:0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
