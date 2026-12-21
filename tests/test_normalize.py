@@ -29,3 +29,13 @@ def test_sam_normalize():
                            "uiLink": "https://sam.gov/opp/abc/view"})
     d = o.to_dict()
     assert d["state"] == "ID" and d["category"] == "Construction" and d["due"] == "2027-01-05"
+
+
+def test_socrata_mappers():
+    from bidradar.sources import socrata
+    from bidradar.schema import Opportunity
+    for domain, _, _, fn in socrata.FEEDS:
+        d = fn({"title": "Paving project", "description": "Paving project", "contracttitle": "Paving project",
+                "short_title": "PAVING PROJECT", "billed_entity_name": "Lincoln USD", "request_id": "1"})
+        assert d["title"]
+        Opportunity(source=domain, **d).to_dict()

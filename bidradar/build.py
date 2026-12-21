@@ -11,14 +11,14 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from .schema import FIELDS
-from .sources import grants_gov, sam_gov
+from .sources import grants_gov, sam_gov, socrata
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 SITE = os.environ.get("BIDRADAR_SITE", "https://deancacc-png.github.io/bidradar")
 STALE_NO_DUE_DAYS = 90
 # Sources that return their full open set each run, so "no due date" still means open.
-FULL_REFRESH = {"grants.gov"}
+FULL_REFRESH = {"grants.gov"} | {d for d, *_ in socrata.FEEDS}
 
 
 def load_store() -> dict[str, dict]:
@@ -41,6 +41,12 @@ def still_open(o: dict, today: str) -> bool:
     return posted >= cutoff
 
 
+def _socrata(errors: dict):
+    rows, errs = socrata.fetch()
+    errors.update(errs)
+    return rows
+
+
 def run(sources: list[str] | None = None) -> dict:
     today = date.today().isoformat()
     store = load_store()
@@ -51,6 +57,7 @@ def run(sources: list[str] | None = None) -> dict:
     jobs = {
         "grants.gov": lambda: grants_gov.fetch(),
         "sam.gov": lambda: sam_gov.fetch(days_back=2 if had_sam else 14),
+        "state-local": lambda: _socrata(errors),
     }
     for name, job in jobs.items():
         if sources and name not in sources:
@@ -62,9 +69,10 @@ def run(sources: list[str] | None = None) -> dict:
             print(f"{name}: FAILED {errors[name]}", file=sys.stderr)
             continue
         fetched[name] = len(rows)
-        if name == "grants.gov" and rows:
-            # Grants.gov returns the full open set, so it replaces what we had.
-            store = {k: v for k, v in store.items() if v["source"] != "grants.gov"}
+        refreshed = {o.source for o in rows} & FULL_REFRESH
+        if refreshed:
+            # These sources return their full open set, so it replaces what we had.
+            store = {k: v for k, v in store.items() if v["source"] not in refreshed}
         for o in rows:
             d = o.to_dict()
             prev = store.get(d["id"])
