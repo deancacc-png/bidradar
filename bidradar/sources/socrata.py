@@ -92,7 +92,7 @@ def erate_470(r):
     title = f"{name} ({r.get('billed_entity_city', '').title()}, {r.get('billed_entity_state', '')}): E-Rate bid for {service}".replace(" (, )", "")
     return dict(source_id=r.get("application_number") or name, kind="contract", level="school",
                 agency=f"{name} ({kind})", title=title,
-                url=f"https://datahub.usac.org/resource/jp7a-89nd.json?application_number={r.get('application_number')}",
+                url=_url(r.get("f470_number")) or f"https://datahub.usac.org/resource/jp7a-89nd.json?application_number={r.get('application_number')}",
                 posted=to_iso(r.get("certified_datetime") or r.get("created_datetime")),
                 due=to_iso(r.get("allowable_contract_date")), state=r.get("billed_entity_state"),
                 city=(r.get("billed_entity_city") or "").title() or None, category="IT & Telecom")
