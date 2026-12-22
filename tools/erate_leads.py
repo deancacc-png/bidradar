@@ -137,3 +137,22 @@ sample.save(f"out/erate-fy{FY}-bid-leads-SAMPLE.xlsx")
 json.dump({"open": len(open_rows), "closed": len(rows) - len(open_rows), "by_state": cnt.most_common(),
            "cat1": sum("Category 1" in r["Categories"] for r in open_rows),
            "cat2": sum("Category 2" in r["Categories"] for r in open_rows)}, open("out/summary.json", "w"))
+
+# State editions: one workbook per state with at least 60 open requests
+for st_code, n in cnt.most_common():
+    if not st_code or n < 60:
+        continue
+    swb = Workbook()
+    s0 = swb.active
+    s0.title = "Read me"
+    for line in [[f"E-Rate FY{FY} Bid Leads: {st_code} edition"],
+                 [f"Built {TODAY} from USAC's public FCC Form 470 data."],
+                 [f"{n:,} open requests in {st_code} (deadline today or later)."], [""]] + info[4:]:
+        s0.append(line)
+    s0["A1"].font = Font(bold=True, size=14)
+    s0.column_dimensions["A"].width = 120
+    wb, keep = swb, wb
+    sheet("Open bids", [r for r in open_rows if r["State"] == st_code])
+    sheet("Recently closed", [r for r in rows if r["Status"] != "OPEN" and r["State"] == st_code])
+    swb.save(f"out/erate-fy{FY}-bid-leads-{st_code}.xlsx")
+    wb = keep
