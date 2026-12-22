@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "erate-bid-leads",
+  "title": "E-Rate Bid Leads (FCC Form 470)",
+  "description": "Every U.S. school and library currently asking for E-Rate bids (FCC Form 470), with services requested, deadlines and bid contacts. Filter by state, category and deadline.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Open bids",
+          "transformation": {"fields": ["deadline", "applicant", "city", "state", "categories", "services", "contactName", "contactEmail", "contactPhone", "form470Url"]},
+          "display": {"component": "table"}
+        }
+      }
+    }
+  }
+}

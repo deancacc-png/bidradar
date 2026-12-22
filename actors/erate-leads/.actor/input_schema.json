@@ -1,0 +1,13 @@
+{
+  "title": "E-Rate bid leads",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "fundingYear": {"title": "Funding year", "type": "string", "description": "E-Rate funding year, e.g. 2027.", "editor": "textfield", "default": "2027"},
+    "states": {"title": "States", "type": "array", "description": "Two-letter state codes, e.g. CA, TX. Leave empty for all states.", "editor": "stringList", "default": []},
+    "category": {"title": "Category", "type": "string", "description": "Category 1 = internet access. Category 2 = Wi-Fi, switches, cabling, firewalls.", "editor": "select", "enum": ["any", "Category 1", "Category 2"], "enumTitles": ["Any", "Category 1 (internet access)", "Category 2 (internal connections)"], "default": "any"},
+    "onlyOpen": {"title": "Only open requests", "type": "boolean", "description": "Only requests whose bid deadline is today or later.", "default": true},
+    "keyword": {"title": "Keyword in services", "type": "string", "description": "Optional. Only requests whose services mention this word, e.g. 'switch', 'fiber', 'Cisco'.", "editor": "textfield"},
+    "maxItems": {"title": "Max results", "type": "integer", "description": "Stop after this many results.", "default": 500, "minimum": 1}
+  }
+}
