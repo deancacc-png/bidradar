@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "E-Rate bid leads",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Open bid leads",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

@@ -13,10 +13,26 @@
       "views": {
         "overview": {
           "title": "Open bids",
-          "transformation": {"fields": ["deadline", "applicant", "city", "state", "categories", "services", "contactName", "contactEmail", "contactPhone", "form470Url"]},
-          "display": {"component": "table"}
+          "transformation": {
+            "fields": [
+              "deadline",
+              "applicant",
+              "city",
+              "state",
+              "categories",
+              "services",
+              "contactName",
+              "contactEmail",
+              "contactPhone",
+              "form470Url"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
         }
       }
     }
-  }
+  },
+  "output": "./output_schema.json"
 }
