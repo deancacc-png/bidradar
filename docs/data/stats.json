@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25T19:20:49Z",
- "open": 7647,
- "new_this_week": 7647,
+ "updated": "2026-12-26T18:08:31Z",
+ "open": 7645,
+ "new_this_week": 7645,
  "closing_7_days": 1373,
  "by_source": {
+  "sam.gov": 1983,
+  "datahub.usac.org": 3788,
   "data.lacity.org": 200,
-  "datahub.usac.org": 3794,
   "data.cityofnewyork.us": 218,
-  "sam.gov": 1979,
   "data.montgomerycountymd.gov": 17,
   "grants.gov": 1351,
   "data.delaware.gov": 39,
@@ -15,25 +15,25 @@
   "data.brla.gov": 2
  },
  "by_kind": {
-  "contract": 6249,
+  "contract": 6247,
   "grant": 803,
   "forecast": 595
  },
  "by_level": {
+  "federal": 3334,
+  "school": 3788,
   "city": 420,
-  "school": 3794,
-  "federal": 3330,
   "county": 17,
   "state": 86
  },
  "by_category": [
   [
    "IT & Telecom",
-   3956
+   3950
   ],
   [
    "Manufacturing & Products",
-   939
+   938
   ],
   [
    "Healthcare & Social Services",
@@ -41,7 +41,7 @@
   ],
   [
    "Other",
-   538
+   541
   ],
   [
    "Construction",
@@ -53,7 +53,7 @@
   ],
   [
    "Transportation & Logistics",
-   177
+   178
   ],
   [
    "Facilities & Support Services",
@@ -64,12 +64,12 @@
    84
   ],
   [
-   "Supplies & Equipment",
+   "Education & Training",
    70
   ],
   [
-   "Education & Training",
-   69
+   "Supplies & Equipment",
+   70
   ],
   [
    "Public Safety & Defense",
@@ -123,15 +123,15 @@
  "by_state": [
   [
    "CA",
-   654
+   655
   ],
   [
    "NY",
-   424
+   423
   ],
   [
    "IL",
-   272
+   273
   ],
   [
    "TX",
@@ -139,7 +139,7 @@
   ],
   [
    "FL",
-   218
+   215
   ],
   [
    "PA",
@@ -147,7 +147,7 @@
   ],
   [
    "WI",
-   189
+   186
   ],
   [
    "MI",
@@ -159,11 +159,11 @@
   ],
   [
    "OK",
-   159
+   158
   ],
   [
    "OH",
-   148
+   147
   ],
   [
    "IN",
@@ -178,12 +178,12 @@
    122
   ],
   [
-   "MN",
+   "MT",
    120
   ],
   [
-   "MT",
-   120
+   "MN",
+   119
   ],
   [
    "MO",
@@ -199,7 +199,7 @@
   ],
   [
    "KS",
-   103
+   101
   ],
   [
    "MD",
@@ -207,7 +207,7 @@
   ],
   [
    "GA",
-   92
+   89
   ],
   [
    "WA",
@@ -239,7 +239,11 @@
   ],
   [
    "NC",
-   49
+   51
+  ],
+  [
+   "SC",
+   45
   ],
   [
    "PR",
@@ -248,10 +252,6 @@
   [
    "DE",
    45
-  ],
-  [
-   "SC",
-   41
   ],
   [
    "NM",
@@ -275,7 +275,7 @@
   ],
   [
    "ME",
-   31
+   32
   ],
   [
    "NH",
@@ -453,8 +453,8 @@
  "last_run": {
   "fetched": {
    "grants.gov": 1351,
-   "sam.gov": 595,
-   "state-local": 4826
+   "sam.gov": 20,
+   "state-local": 4823
   },
   "errors": {}
  }
