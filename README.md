@@ -50,13 +50,15 @@ Add it to Claude Desktop, Claude Code, Cursor or any MCP client:
   "mcpServers": {
     "bidradar": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/deancacc-png/bidradar", "bidradar-mcp"]
+      "args": ["--from", "git+https://github.com/deancacc-png/bidradar@v0.3.0", "bidradar-mcp"]
     }
   }
 }
 ```
 
-**Pro tools** (license key from MCP Marketplace, set as `MCP_LICENSE_KEY`): `past_awards` (who won similar work and for how much), `top_winners` (the competition, by dollars won) and `price_benchmark` (typical award size). Live from USAspending.gov.
+The install is pinned to release v0.3.0. Or run the container instead: `docker run -i --rm ghcr.io/deancacc-png/bidradar:0.3.0`.
+
+**BidRadar Pro** (paid, on MCP Marketplace) adds `past_awards` (who won similar work and for how much), `top_winners` (the competition, by dollars won) and `price_benchmark` (typical award size), live from USAspending.gov.
 
 Example asks: "Find small-business construction contracts in Texas due in the next two weeks", "What rural health grants opened this month?", "List HVAC (NAICS 238220) solicitations closing soon".
 
