@@ -50,13 +50,13 @@ Add it to Claude Desktop, Claude Code, Cursor or any MCP client:
   "mcpServers": {
     "bidradar": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/deancacc-png/bidradar@v0.3.0", "bidradar-mcp"]
+      "args": ["--from", "git+https://github.com/deancacc-png/bidradar@9a2b7ea59348452116d6a3e92ffb0276e20e9d42", "bidradar-mcp"]
     }
   }
 }
 ```
 
-The install is pinned to release v0.3.0. Or run the container instead: `docker run -i --rm ghcr.io/deancacc-png/bidradar:0.3.0`.
+The install is pinned to a fixed commit, so it can't change under you.
 
 **BidRadar Pro** (paid, on MCP Marketplace) adds `past_awards` (who won similar work and for how much), `top_winners` (the competition, by dollars won) and `price_benchmark` (typical award size), live from USAspending.gov.
 
