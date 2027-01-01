@@ -1,99 +1,99 @@
 {
- "updated": "2026-12-31T20:34:15Z",
- "open": 9080,
- "new_this_week": 7722,
- "closing_7_days": 2604,
+ "updated": "2027-01-01T20:53:32Z",
+ "open": 8935,
+ "new_this_week": 7386,
+ "closing_7_days": 2853,
  "by_source": {
-  "sam.gov": 3613,
-  "data.cityofnewyork.us": 219,
-  "data.lacity.org": 205,
-  "datahub.usac.org": 3583,
-  "data.montgomerycountymd.gov": 15,
-  "grants.gov": 1352,
+  "data.lacity.org": 211,
+  "sam.gov": 3578,
+  "data.montgomerycountymd.gov": 16,
+  "datahub.usac.org": 3480,
+  "data.cityofnewyork.us": 216,
+  "grants.gov": 1341,
   "data.delaware.gov": 43,
   "illinois-edp.data.socrata.com": 48,
   "data.brla.gov": 2
  },
  "by_kind": {
-  "contract": 7680,
-  "forecast": 600,
-  "grant": 800
+  "contract": 7546,
+  "forecast": 599,
+  "grant": 790
  },
  "by_level": {
-  "federal": 4965,
-  "city": 426,
-  "school": 3583,
-  "county": 15,
+  "city": 429,
+  "federal": 4919,
+  "county": 16,
+  "school": 3480,
   "state": 91
  },
  "by_category": [
   [
    "IT & Telecom",
-   3768
+   3666
   ],
   [
    "Manufacturing & Products",
-   1919
+   1910
   ],
   [
    "Healthcare & Social Services",
-   731
+   730
   ],
   [
    "Other",
-   547
+   553
   ],
   [
    "Construction",
-   507
+   506
   ],
   [
    "Research & Science",
-   424
+   416
   ],
   [
    "Transportation & Logistics",
-   268
+   253
   ],
   [
    "Facilities & Support Services",
-   170
+   169
   ],
   [
    "Supplies & Equipment",
-   150
+   146
   ],
   [
    "Professional Services",
-   112
+   109
   ],
   [
    "Education & Training",
-   99
+   95
   ],
   [
    "Energy & Environment",
-   79
+   78
   ],
   [
    "Repair & Maintenance",
-   67
+   66
   ],
   [
    "Community & Economic Development",
    56
   ],
   [
-   "Real Estate & Leasing",
-   53
+   "Public Safety & Defense",
+   54
   ],
   [
-   "Public Safety & Defense",
-   53
+   "Real Estate & Leasing",
+   51
   ],
   [
    "Agriculture & Food",
-   35
+   34
   ],
   [
    "Food & Lodging",
@@ -108,11 +108,11 @@
    6
   ],
   [
-   "Public Administration",
-   4
+   "Arts & Recreation",
+   5
   ],
   [
-   "Arts & Recreation",
+   "Public Administration",
    4
   ],
   [
@@ -127,163 +127,163 @@
  "by_state": [
   [
    "CA",
-   655
+   653
   ],
   [
    "NY",
-   460
+   453
   ],
   [
    "IL",
-   268
+   259
   ],
   [
    "TX",
-   244
+   225
   ],
   [
    "PA",
-   202
+   194
   ],
   [
    "FL",
-   192
+   190
   ],
   [
    "WI",
-   187
+   174
   ],
   [
    "MI",
-   166
+   157
   ],
   [
    "OK",
-   154
+   152
   ],
   [
    "OH",
-   148
+   144
   ],
   [
    "NJ",
-   143
-  ],
-  [
-   "VA",
    141
   ],
   [
-   "MN",
-   128
+   "VA",
+   138
   ],
   [
-   "IN",
+   "MN",
+   131
+  ],
+  [
+   "IA",
    125
   ],
   [
    "AZ",
-   123
+   120
   ],
   [
-   "IA",
-   122
-  ],
-  [
-   "MO",
-   115
+   "IN",
+   118
   ],
   [
    "MA",
-   112
+   111
+  ],
+  [
+   "MO",
+   109
   ],
   [
    "MD",
-   108
-  ],
-  [
-   "MT",
-   99
+   106
   ],
   [
    "KS",
-   98
+   99
+  ],
+  [
+   "MT",
+   95
   ],
   [
    "GA",
-   87
+   85
   ],
   [
    "WA",
-   86
+   81
   ],
   [
    "DC",
-   77
+   70
   ],
   [
    "CO",
-   71
+   67
   ],
   [
    "NE",
-   68
-  ],
-  [
-   "CT",
-   63
+   65
   ],
   [
    "NC",
-   60
+   61
+  ],
+  [
+   "CT",
+   61
   ],
   [
    "OR",
-   60
+   59
   ],
   [
    "DE",
-   52
+   53
   ],
   [
    "AR",
-   51
+   47
   ],
   [
    "MS",
    47
   ],
   [
-   "ID",
-   46
+   "PR",
+   45
   ],
   [
    "KY",
-   46
-  ],
-  [
-   "PR",
    44
   ],
   [
-   "SC",
-   42
-  ],
-  [
-   "LA",
+   "ID",
    41
   ],
   [
-   "NM",
-   37
+   "SC",
+   39
   ],
   [
-   "ME",
+   "LA",
+   38
+  ],
+  [
+   "NM",
    36
   ],
   [
-   "TN",
+   "ME",
    35
+  ],
+  [
+   "TN",
+   34
   ],
   [
    "SD",
@@ -294,16 +294,16 @@
    31
   ],
   [
-   "HI",
-   30
+   "NH",
+   28
   ],
   [
-   "NH",
-   29
+   "HI",
+   26
   ],
   [
    "AL",
-   21
+   22
   ],
   [
    "NV",
@@ -311,19 +311,19 @@
   ],
   [
    "WV",
-   15
-  ],
-  [
-   "RI",
    14
   ],
   [
-   "AK",
-   11
+   "RI",
+   13
   ],
   [
    "ND",
    11
+  ],
+  [
+   "AK",
+   10
   ],
   [
    "VT",
@@ -536,9 +536,9 @@
  ],
  "last_run": {
   "fetched": {
-   "grants.gov": 1352,
-   "sam.gov": 768,
-   "state-local": 4598
+   "grants.gov": 1341,
+   "sam.gov": 740,
+   "state-local": 4468
   },
   "errors": {}
  }
